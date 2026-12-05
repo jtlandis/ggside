@@ -47,10 +47,9 @@ scale_ysidex_reverse(...)
 scale_ysidex_sqrt(...)
 }
 \arguments{
-\item{name}{The name of the scale. Used as the axis or legend title. If
-\code{waiver()}, the default, the name of the scale is taken from the first
-mapping used for that aesthetic. If \code{NULL}, the legend title will be
-omitted.}
+\item{name}{The name stored in the side scale. Side panels share the main
+plot's axis titles. Use \code{\link[ggplot2:labs]{ggplot2::labs()}} to include a side quantity in the
+corresponding title.}
 
 \item{breaks}{One of:
 \itemize{
@@ -185,4 +184,11 @@ ggplot(mtcars, aes(wt, mpg)) +
     limits = (c(1, 6))
   ) +
   scale_ysidex_continuous() # ensures the x-axis of the y-side panel has its own scale.
+
+# Include the side density in the shared vertical axis title.
+ggplot(mtcars, aes(wt, mpg)) +
+  geom_point() +
+  geom_xsidedensity(aes(y = after_stat(density))) +
+  scale_xsidey_continuous() +
+  labs(y = "Fuel economy (mpg)\nTop panel density")
 }
