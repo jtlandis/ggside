@@ -58,6 +58,9 @@ new_side_pos_scale <- function(scale, side) {
 #'
 
 #' @param ... Other arguments passed on to scale_(y|x)side(x|y)_continuous()
+#' @param name The name stored in the side scale. Side panels share the main
+#'   plot's axis titles. Use [ggplot2::labs()] to include a side quantity in the
+#'   corresponding title.
 #' @inheritParams ggplot2::scale_x_continuous
 #' @return ggside_scale object inheriting from ggplot2::ScaleContinuousPosition
 #' @examples
@@ -84,6 +87,13 @@ new_side_pos_scale <- function(scale, side) {
 #'     limits = (c(1, 6))
 #'   ) +
 #'   scale_ysidex_continuous() # ensures the x-axis of the y-side panel has its own scale.
+#'
+#' # Include the side density in the shared vertical axis title.
+#' ggplot(mtcars, aes(wt, mpg)) +
+#'   geom_point() +
+#'   geom_xsidedensity(aes(y = after_stat(density))) +
+#'   scale_xsidey_continuous() +
+#'   labs(y = "Fuel economy (mpg)\nTop panel density")
 NULL
 
 #' @rdname ggside-scales-continuous
